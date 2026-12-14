@@ -1,0 +1,10 @@
+{
+  "slug": "pic-text-editor",
+  "module": "pic_text_editor",
+  "name": "图片文字编辑",
+  "subtitle": "PIC TEXT EDITOR",
+  "description": "识别并编辑图片文字",
+  "icon": "icon.svg",
+  "tags": ["图片", "文字", "编辑"],
+  "order": 3
+}

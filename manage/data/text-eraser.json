@@ -1,0 +1,14 @@
+{
+  "slug": "text-eraser",
+  "module": "text_eraser",
+  "name": "文字清除",
+  "subtitle": "Text Eraser",
+  "description": "框选文字并智能补全",
+  "icon": "icon.svg",
+  "tags": [
+    "图片",
+    "文字",
+    "修复"
+  ],
+  "order": 2
+}

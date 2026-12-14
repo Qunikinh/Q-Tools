@@ -1,0 +1,16 @@
+# Shared runtime for the toolbox
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
+Pillow==13.0.0
+numpy==2.4.6
+
+# Image upscaler
+ncnn==1.0.20261020
+
+# Text eraser
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+
+# Text repair
+rapidocr-onnxruntime==1.4.4

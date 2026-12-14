@@ -1,0 +1,14 @@
+{
+  "slug": "upscaler",
+  "module": "upscaler",
+  "name": "图片超分",
+  "subtitle": "Upscaler",
+  "description": "提升分辨率与清晰度",
+  "icon": "icon.svg",
+  "tags": [
+    "图片",
+    "超分",
+    "2K"
+  ],
+  "order": 1
+}

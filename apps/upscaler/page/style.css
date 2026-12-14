@@ -1,0 +1,69 @@
+.dropzone {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--stage);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible,
+.dropzone.is-dragging {
+  border-color: var(--fg);
+  background: var(--hover);
+  outline: none;
+}
+
+.dropzone.has-image {
+  border-style: solid;
+  border-color: var(--line-soft);
+  background: var(--bg);
+  cursor: default;
+}
+
+.preview {
+  position: absolute;
+  inset: 11px;
+  width: calc(100% - 22px);
+  height: calc(100% - 22px);
+  object-fit: contain;
+  border-radius: 6px;
+  user-select: none;
+}
+
+.result-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--stage);
+}
+
+.busy .spinner {
+  border-color: var(--line);
+  border-top-color: var(--fg);
+}
+
+.btn-arrow {
+  width: 15px;
+  height: 15px;
+}
+
+.primary-btn.is-busy .btn-arrow {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .dropzone,
+  .result-stage {
+    min-height: 260px;
+  }
+}

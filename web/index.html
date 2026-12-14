@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-name" content="Q-Tools">
+  <link rel="icon" href="data:,">
+  <title>Q-Tools</title>
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/home.css">
+</head>
+<body>
+  <main class="home">
+    <h1 class="sr-only">Q-Tools</h1>
+
+    <label class="home-search" for="searchInput">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.3"/>
+        <path d="m16 16 4.3 4.3"/>
+      </svg>
+      <input id="searchInput" type="search" placeholder="搜索 Q-Tools 工具" autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="tool-grid" id="toolGrid"></div>
+    <p class="empty-results" id="emptyResults" hidden>没有匹配的工具</p>
+    <p class="empty-results" id="loadError" hidden>工具列表加载失败</p>
+  </main>
+
+  <script src="/assets/home.js"></script>
+</body>
+</html>
