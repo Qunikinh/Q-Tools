@@ -11,7 +11,7 @@
 
 - Project: https://github.com/advimman/lama
 - ONNX port: https://huggingface.co/Carve/LaMa-ONNX
-- Model file: `apps/text_eraser/models/lama_fp32.onnx`
+- Model file: `apps/pic_text_editor/models/lama_fp32.onnx`
 - License: Apache-2.0
 
 ## ncnn

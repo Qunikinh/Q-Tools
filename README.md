@@ -5,7 +5,6 @@
 当前注册：
 
 - **图片超分** `/tools/upscaler/`：Real-ESRGAN + ncnn，提升分辨率与清晰度。
-- **文字清除** `/tools/text-eraser/`：LaMa + ONNX Runtime，框选文字后局部重绘。
 - **图片文字编辑** `/tools/pic-text-editor/`：OCR 识别文字与估计样式，编辑确认后重绘新图。
 
 工具页采用左右两个横向长方形面板，目标分辨率、文字样式、主按钮、更换等控制项统一放在页面底部中央。界面使用系统 `Canvas/CanvasText` 颜色，自动跟随
@@ -58,7 +57,21 @@ pip install -r requirements.txt
 `/api/health` 可以看到工具的激活状态：
 
 ```json
-{"status":"ok","tools":[{"slug":"upscaler","active":false},{"slug":"text-eraser","active":false}]}
+{"status":"ok","tools":[{"slug":"upscaler","active":false},{"slug":"pic-text-editor","active":false}]}
+```
+
+## 模型依赖
+
+- 各工具的模型统一放在 `apps/<module>/models/`，全部由 `.gitignore` 忽略，不提交到仓库。
+- 模型路径、下载地址、文件大小和 SHA-256 写在对应工具的注册 JSON 中。
+- 项目启动时由 `manage/dependency.py` 自动检查；缺失或校验失败的文件会重新下载。
+- 下载临时文件写入同目录的 `.part` 文件，校验通过后原子替换，避免留下半文件。
+
+手动检查或强制重新下载：
+
+```bash
+python -m manage.dependency
+python -m manage.dependency --force
 ```
 
 ## 上传限制
@@ -76,13 +89,6 @@ pip install -r requirements.txt
 - 透明通道、EXIF 方向、PNG 输出。
 - 本机 1280×720 → 1920×1080 约 6 秒。
 
-### 文字清除
-
-- 在图片上拖出多个矩形选区；支持撤销、清空、滚轮缩放和中键平移。
-- LaMa 512×512 ONNX 局部裁切重绘，再羽化回贴，不改变原图分辨率。
-- 模型异常时回退 OpenCV Telea。
-- 2562×1440 单选区约 3 秒，三选区约 6 秒。
-
 ### 图片文字编辑
 
 - 上传图片后使用 RapidOCR 自动检测文字框，估计横排/竖排、字号、颜色和字重。
@@ -98,10 +104,10 @@ Q-Tools/
 ├── app.py                       # 单端口网关
 ├── manage/
 │   ├── registry.py              # 读取 JSON 注册信息
+│   ├── dependency.py            # 模型依赖检查/下载
 │   ├── lazy.py                  # 按页面访问懒加载/挂载
 │   └── data/
 │       ├── upscaler.json
-│       ├── text-eraser.json
 │       └── pic-text-editor.json
 ├── apps/
 │   ├── limitation.py            # 共享文件大小限制
@@ -112,22 +118,16 @@ Q-Tools/
 │   │   ├── cli.py
 │   │   ├── models/
 │   │   └── page/                # 工具前端（相对路径资源）
-│   ├── text_eraser/
-│   │   ├── icon.svg
-│   │   ├── core.py
-│   │   ├── web.py
-│   │   ├── cli.py
-│   │   ├── models/
-│   │   └── page/
 │   └── pic_text_editor/
 │       ├── icon.svg
 │       ├── core.py
+│       ├── inpaint.py
 │       ├── web.py
+│       ├── models/
 │       └── page/
 ├── web/
 │   ├── index.html               # 导航页
 │   └── static/
-├── docs/                        # 界面预览
 ├── requirements.txt
 ├── run.sh
 └── THIRD_PARTY_NOTICES.md
@@ -146,7 +146,15 @@ Q-Tools/
   "description": "工具说明",
   "icon": "icon.svg",
   "tags": ["图片"],
-  "order": 10
+  "order": 10,
+  "models": [
+    {
+      "path": "models/example.onnx",
+      "url": "https://example.com/example.onnx",
+      "size": 123456,
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+  ]
 }
 ```
 
@@ -159,7 +167,8 @@ Q-Tools/
    - `module`：`apps/` 下的 Python 包名
    - `icon`：工具目录内的 SVG 文件名
    - `order`：首页排序
-3. 无需修改 `app.py`、`manage/registry.py` 或首页 JS，网关自动读取并挂载。
+3. 在注册 JSON 的 `models` 中声明所有模型文件；路径必须位于 `models/` 下，启动时自动校验和下载。
+4. 无需修改 `app.py`、`manage/registry.py` 或首页 JS，网关自动读取并挂载。
 
 图标统一为 `apps/<module>/<icon>.svg`，首页通过 `/tools/<slug>/icon.svg` 读取；
 工具页使用相对路径 `icon.svg`。深色模式下由 CSS 自动反转黑白图标。
@@ -168,18 +177,10 @@ Q-Tools/
 
 ```bash
 python -m apps.upscaler.cli input.jpg -t 1080p -o output.png
-python -m apps.text_eraser.cli input.jpg \
-  --boxes '[[0.1,0.1,0.4,0.2]]' -o cleaned.png
 ```
-
-## 预览
-
-![图片文字编辑面板](docs/pic-text-editor.png)
-
-![图片文字编辑处理结果](docs/pic-text-editor-result.png)
 
 ## 说明
 
 - 单 worker，模型推理串行；这是轻量、低内存优先的取舍。
-- 三个工具共用 `Q-Tools` conda 环境和一份 `requirements.txt`。
+- 两个工具共用 `Q-Tools` conda 环境和一份 `requirements.txt`。
 - 许可信息见 `THIRD_PARTY_NOTICES.md`。

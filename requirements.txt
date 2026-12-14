@@ -8,9 +8,9 @@ numpy==2.4.6
 # Image upscaler
 ncnn==1.0.20261020
 
-# Text eraser
+# Inpainting / text editor
 onnxruntime==1.32.0
 opencv-python==5.1.0.95
 
-# Text repair
+# Text editor OCR
 rapidocr-onnxruntime==1.4.4

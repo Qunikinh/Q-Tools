@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps, UnidentifiedImageError
 from rapidocr_onnxruntime import RapidOCR
 
-from apps.text_eraser.core import inpaint_regions
+from .inpaint import inpaint_regions
 
 LOGGER = logging.getLogger(__name__)
 

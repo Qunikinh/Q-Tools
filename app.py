@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+import asyncio
 import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
+from manage.dependency import ensure_dependencies
 from manage.lazy import LazyTool
 from manage.registry import TOOLS, TOOL_BY_SLUG
 
@@ -19,11 +22,19 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    await asyncio.to_thread(ensure_dependencies)
+    yield
+
+
 app = FastAPI(
     title="Q-Tools",
     docs_url=None,
     redoc_url=None,
     openapi_url=None,
+    lifespan=lifespan,
 )
 
 LAZY_TOOLS: dict[str, LazyTool] = {}

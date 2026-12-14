@@ -10,5 +10,43 @@
     "超分",
     "2K"
   ],
-  "order": 1
+  "order": 1,
+  "models": [
+    {
+      "path": "models/realesr-animevideov3-x2.bin",
+      "url": "https://hf-mirror.com/edgetools/realesrgan/resolve/main/realesr-animevideov3-x2.bin",
+      "size": 1247368,
+      "sha256": "548a36f9c3f4ab8da56cd3b13badf23968bee207b396dad14d04b830e5f2ab2d"
+    },
+    {
+      "path": "models/realesr-animevideov3-x2.param",
+      "url": "https://hf-mirror.com/edgetools/realesrgan/resolve/main/realesr-animevideov3-x2.param",
+      "size": 3173,
+      "sha256": "b88ff4f00ebf019a7fdac17fdd45a7fd3665d37509efc5baf2e4da2e24420a04"
+    },
+    {
+      "path": "models/realesr-animevideov3-x3.bin",
+      "url": "https://hf-mirror.com/edgetools/realesrgan/resolve/main/realesr-animevideov3-x3.bin",
+      "size": 1247368,
+      "sha256": "548a36f9c3f4ab8da56cd3b13badf23968bee207b396dad14d04b830e5f2ab2d"
+    },
+    {
+      "path": "models/realesr-animevideov3-x3.param",
+      "url": "https://hf-mirror.com/edgetools/realesrgan/resolve/main/realesr-animevideov3-x3.param",
+      "size": 3173,
+      "sha256": "d1a5755008791d09b57e3425fc9dd0bd26b00fdf79c606210bc0e693f8230881"
+    },
+    {
+      "path": "models/realesr-animevideov3-x4.bin",
+      "url": "https://hf-mirror.com/edgetools/realesrgan/resolve/main/realesr-animevideov3-x4.bin",
+      "size": 1247368,
+      "sha256": "548a36f9c3f4ab8da56cd3b13badf23968bee207b396dad14d04b830e5f2ab2d"
+    },
+    {
+      "path": "models/realesr-animevideov3-x4.param",
+      "url": "https://hf-mirror.com/edgetools/realesrgan/resolve/main/realesr-animevideov3-x4.param",
+      "size": 3077,
+      "sha256": "850a248e7c14c27e5bd8cf7265113a9441036a7db63963bb8aa5169d788a435e"
+    }
+  ]
 }
