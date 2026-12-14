@@ -1,6 +1,7 @@
 # Q-Tools
 
 Q-Tools是一个本地轻量工具集，在设计理念上追求品质（Quality）优先的同时保持安静（Quiet）、快速（Quick）。
+![预览](asset/view.png)
 
 ## 部署与使用
 
@@ -15,7 +16,7 @@ pip install -r requirements.txt
 cd /home/qunikin/Project/WorkSpace/Q-Tools
 ./run.sh
 ```
-浏览器打开 **http://127.0.0.1:8000**。
+浏览器打开 http://127.0.0.1:8000。
 
 `run.sh` 通过 `conda run -n Q-Tools` 启动，注意conda环境的命名。
 
