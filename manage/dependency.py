@@ -8,7 +8,6 @@ import logging
 import os
 import tempfile
 import time
-import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -34,8 +33,9 @@ def _sha256(path: Path) -> str:
 def verify_model(path: Path, model: ModelSpec) -> tuple[bool, str]:
     if not path.is_file():
         return False, "missing"
-    if model.size and path.stat().st_size != model.size:
-        return False, f"size mismatch ({path.stat().st_size} != {model.size})"
+    actual_size = path.stat().st_size
+    if model.size and actual_size != model.size:
+        return False, f"size mismatch ({actual_size} != {model.size})"
     if model.sha256:
         actual = _sha256(path)
         if actual != model.sha256:
@@ -63,7 +63,10 @@ def _download_once(model: ModelSpec, destination: Path) -> None:
         LOGGER.info("downloading %s -> %s", model.url, destination)
         downloaded = 0
         next_report = 0
-        with urllib.request.urlopen(request, timeout=60) as response, temp.open("wb") as output:
+        with (
+            urllib.request.urlopen(request, timeout=60) as response,
+            temp.open("wb") as output,
+        ):
             total_header = response.headers.get("Content-Length", "")
             total = int(total_header) if total_header.isdigit() else 0
             while True:
@@ -122,7 +125,9 @@ def _download_model(model: ModelSpec, destination: Path) -> None:
             )
             if attempt < RETRIES:
                 time.sleep(1.5)
-    raise DependencyError(f"could not download {model.path}: {last_error}") from last_error
+    raise DependencyError(
+        f"could not download {model.path}: {last_error}"
+    ) from last_error
 
 
 def ensure_dependencies(

@@ -84,7 +84,10 @@ def _context_crop(image: np.ndarray, box: tuple[int, int, int, int]):
         crop = cv2.copyMakeBorder(crop, top, bottom, left, right, mode)
 
     mask = np.zeros((side, side), dtype=np.uint8)
-    mask[max(0, y1 - sy1) : min(side, y2 - sy1), max(0, x1 - sx1) : min(side, x2 - sx1)] = 1
+    mask[
+        max(0, y1 - sy1) : min(side, y2 - sy1),
+        max(0, x1 - sx1) : min(side, x2 - sx1),
+    ] = 1
     mask = cv2.dilate(mask, _MASK_KERNEL)
     return crop, mask, (sx1, sy1), (ix1, iy1, ix2, iy2)
 
@@ -105,9 +108,15 @@ def _paste_crop(
         mask.astype(np.float32), (FEATHER * 2 + 1, FEATHER * 2 + 1), 0
     )
     alpha = np.clip(alpha, 0.0, 1.0)[..., None]
-    blended = result.astype(np.float32) * alpha + crop.astype(np.float32) * (1.0 - alpha)
+    blended = (
+        result.astype(np.float32) * alpha
+        + crop.astype(np.float32) * (1.0 - alpha)
+    )
     blended = np.clip(blended, 0, 255).astype(np.uint8)
-    image[iy1:iy2, ix1:ix2] = blended[top : top + (iy2 - iy1), left : left + (ix2 - ix1)]
+    image[iy1:iy2, ix1:ix2] = blended[
+        top : top + (iy2 - iy1),
+        left : left + (ix2 - ix1),
+    ]
 
 
 def _inpaint_box(image: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
@@ -135,7 +144,9 @@ def _inpaint_box(image: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarra
     return image
 
 
-def _opencv_fallback(image: np.ndarray, boxes: list[tuple[int, int, int, int]]) -> np.ndarray:
+def _opencv_fallback(
+    image: np.ndarray, boxes: list[tuple[int, int, int, int]]
+) -> np.ndarray:
     height, width = image.shape[:2]
     mask = np.zeros((height, width), dtype=np.uint8)
     for x1, y1, x2, y2 in boxes:

@@ -64,6 +64,7 @@ pip install -r requirements.txt
 
 - 各工具的模型统一放在 `apps/<module>/models/`，全部由 `.gitignore` 忽略，不提交到仓库。
 - 模型路径、下载地址、文件大小和 SHA-256 写在对应工具的注册 JSON 中。
+- 模型目录不需要手工创建；`manage/dependency.py` 在下载前会自动创建缺失的 `models/` 目录。
 - 项目启动时由 `manage/dependency.py` 自动检查；缺失或校验失败的文件会重新下载。
 - 下载临时文件写入同目录的 `.part` 文件，校验通过后原子替换，避免留下半文件。
 

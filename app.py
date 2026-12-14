@@ -47,10 +47,7 @@ async def home() -> FileResponse:
 
 @app.get("/api/tools")
 async def list_tools() -> list[dict]:
-    return [
-        spec.public(active=LAZY_TOOLS[spec.slug].active)
-        for spec in TOOLS
-    ]
+    return [spec.public(active=LAZY_TOOLS[spec.slug].active) for spec in TOOLS]
 
 
 @app.get("/api/health")

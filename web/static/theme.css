@@ -305,47 +305,6 @@ button {
   height: 14px;
 }
 
-.text-actions {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.text-btn {
-  height: 27px;
-  padding: 0 7px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 10.5px;
-  cursor: pointer;
-  transition:
-    color 140ms ease,
-    background 140ms ease;
-}
-
-.text-btn:hover:not(:disabled) {
-  color: var(--fg);
-  background: var(--hover);
-}
-
-.text-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.selection-count {
-  color: var(--muted);
-  font-size: 10.5px;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-}
-
-.selection-count.has-selection {
-  color: var(--fg);
-}
-
 .result-preview {
   position: absolute;
   inset: 11px;
@@ -579,7 +538,6 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
-
 
 .result-download {
   position: absolute;

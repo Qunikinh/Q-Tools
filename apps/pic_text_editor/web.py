@@ -72,7 +72,7 @@ async def render(
     except TextEditorError as exc:
         raise HTTPException(400, str(exc)) from exc
     except Exception as exc:
-        LOGGER.exception("text repair render failed")
+        LOGGER.exception("text render failed")
         raise HTTPException(500, "生成新图失败，请重试") from exc
 
     headers = {

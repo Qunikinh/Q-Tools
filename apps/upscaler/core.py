@@ -137,7 +137,11 @@ def _neural_pass(rgb: Image.Image, model_scale: int) -> Image.Image:
     if pixels > MAX_MODEL_INPUT_PIXELS:
         ratio = math.sqrt(MAX_MODEL_INPUT_PIXELS / pixels)
         new_size = (max(2, round(rgb.width * ratio)), max(2, round(rgb.height * ratio)))
-        LOGGER.warning("input has %d pixels; downscaling to %s for inference", pixels, new_size)
+        LOGGER.warning(
+            "input has %d pixels; downscaling to %s for inference",
+            pixels,
+            new_size,
+        )
         rgb = rgb.resize(new_size, Image.Resampling.LANCZOS)
         arr = np.asarray(rgb, dtype=np.uint8)
 

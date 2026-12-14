@@ -17,7 +17,6 @@
 
   const rightTitle = document.getElementById("rightTitle");
   const boxCount = document.getElementById("boxCount");
-  const repairStage = document.getElementById("repairStage");
   const repairEmpty = document.getElementById("repairEmpty");
   const repairList = document.getElementById("repairList");
   const resultView = document.getElementById("resultView");
@@ -81,8 +80,6 @@
     state.busy = isBusy;
     busy.hidden = !isBusy;
     replaceBtn.disabled = isBusy;
-    generateBtn.disabled = isBusy || state.selected < 0 || !state.boxes.length;
-    styleTools.classList.toggle("is-disabled", isBusy || state.selected < 0);
     syncToolbar();
   }
 
@@ -100,25 +97,25 @@
     setRightTitle("编辑文字");
   }
 
+  function showEmptyState(message) {
+    state.selected = -1;
+    repairList.replaceChildren();
+    repairList.hidden = true;
+    repairEmpty.hidden = false;
+    setEmptyTitle(message);
+    boxCount.textContent = "0 处";
+    renderOverlay();
+    syncToolbar();
+  }
+
   function clearEditor() {
     revokeResult();
     state.boxes = [];
     state.fonts = [];
-    state.selected = -1;
     state.zoom = 1;
-    repairList.replaceChildren();
-    repairList.hidden = true;
-    resultView.hidden = true;
-    repairEmpty.hidden = false;
-    setEmptyTitle("上传后自动识别文字");
-    boxCount.textContent = "0 处";
-    boxOverlay.replaceChildren();
     drawBox.hidden = true;
-    styleTools.classList.add("is-disabled");
-    generateBtn.disabled = true;
     fontSelect.replaceChildren();
-    setRightTitle("编辑文字");
-    syncToolbar();
+    showEmptyState("上传后自动识别文字");
   }
 
   function setSource(file, url, image) {
@@ -242,7 +239,6 @@
     state.boxes.forEach((box, index) => {
       const card = document.createElement("div");
       card.className = "repair-card";
-      card.dataset.index = String(index);
 
       const head = document.createElement("div");
       head.className = "repair-card-head";
@@ -302,16 +298,7 @@
   function deleteBox(index) {
     state.boxes.splice(index, 1);
     if (!state.boxes.length) {
-      state.selected = -1;
-      repairList.replaceChildren();
-      repairList.hidden = true;
-      repairEmpty.hidden = false;
-      setEmptyTitle("拖拽原图添加文字框");
-      boxCount.textContent = "0 处";
-      styleTools.classList.add("is-disabled");
-      generateBtn.disabled = true;
-      renderOverlay();
-      syncToolbar();
+      showEmptyState("拖拽原图添加文字框");
       return;
     }
     renderCards(Math.min(index, state.boxes.length - 1));
@@ -333,7 +320,6 @@
       italic: false,
       vertical,
       color: previous ? previous.color : "#000000",
-      confidence: 1,
     });
     renderCards(state.boxes.length - 1);
     setLive("已添加文字框");
@@ -518,9 +504,7 @@
       state.boxes = Array.isArray(data.boxes) ? data.boxes : [];
       renderFontOptions();
       if (!state.boxes.length) {
-        setEmptyTitle("未识别到文字，可在原图拖拽添加");
-        repairEmpty.hidden = false;
-        boxCount.textContent = "0 处";
+        showEmptyState("未识别到文字，可在原图拖拽添加");
         showToast("未识别到文字，可在原图拖拽添加");
         return;
       }

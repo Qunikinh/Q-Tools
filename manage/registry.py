@@ -66,7 +66,7 @@ def _require_string(data: dict, key: str, *, allow_empty: bool = False) -> str:
     return value
 
 
-def _parse_models(raw_models) -> tuple[ModelSpec, ...]:
+def _parse_models(raw_models: object) -> tuple[ModelSpec, ...]:
     if not isinstance(raw_models, list):
         raise ValueError("models must be a list")
     models: list[ModelSpec] = []

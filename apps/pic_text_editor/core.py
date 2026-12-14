@@ -4,14 +4,12 @@ from __future__ import annotations
 
 import io
 import json
-import logging
 import math
 import re
 import subprocess
 import threading
 import time
 from dataclasses import dataclass
-from functools import lru_cache
 from pathlib import Path
 
 import cv2
@@ -21,7 +19,6 @@ from rapidocr_onnxruntime import RapidOCR
 
 from .inpaint import inpaint_regions
 
-LOGGER = logging.getLogger(__name__)
 
 MAX_INPUT_PIXELS = 24_000_000
 MAX_BOXES = 40
@@ -151,8 +148,6 @@ def _estimate_weight(mask: np.ndarray, vertical: bool) -> int:
     return 700 if stroke / max(8, reference) >= 0.12 else 400
 
 
-
-
 def _estimate_color(crop: np.ndarray, mask: np.ndarray) -> str:
     if not mask.any():
         return "#000000"
@@ -215,7 +210,6 @@ def analyze_bytes(data: bytes) -> AnalyzeResult:
                 "italic": False,
                 "vertical": vertical,
                 "color": _estimate_color(crop, mask),
-                "confidence": round(score, 3),
             }
         )
         if len(boxes) >= MAX_BOXES:
