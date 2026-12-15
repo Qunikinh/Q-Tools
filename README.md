@@ -1,6 +1,6 @@
 # Q-Tools
 
-Q-Tools是一个本地轻量工具集，在设计理念上追求品质（Quality）优先的同时保持安静（Quiet）、快速（Quick）。
+Q-Tools是一个轻量工具集，在保持方便快捷的前提下追求任务完成效果与品质。
 ![预览](asset/view.png)
 
 ## 部署与使用
