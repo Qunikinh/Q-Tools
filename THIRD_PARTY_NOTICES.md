@@ -35,6 +35,13 @@
 - License: Apache-2.0
 - OCR runtime: `rapidocr-onnxruntime` with bundled Chinese/English detection and recognition models.
 
+## BEN2
+
+- Project: https://github.com/PramaLLC/BEN2
+- ONNX model: https://huggingface.co/onnx-community/BEN2-ONNX
+- Model file: `apps/anime_cutout/models/ben2-fp16.onnx`
+- License: MIT
+
 ## Fonts
 
 - Rendering uses system fonts resolved through fontconfig, including Noto CJK, AR PL UMing/UKai,

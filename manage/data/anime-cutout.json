@@ -1,0 +1,22 @@
+{
+  "slug": "anime-cutout",
+  "module": "anime_cutout",
+  "name": "二次元人物扣取",
+  "subtitle": "ANIME CUTOUT",
+  "description": "自动抠取二次元人物，输出透明 PNG",
+  "icon": "icon.svg",
+  "tags": [
+    "图片",
+    "人物",
+    "透明"
+  ],
+  "order": 3,
+  "models": [
+    {
+      "path": "models/ben2-fp16.onnx",
+      "url": "https://hf-mirror.com/onnx-community/BEN2-ONNX/resolve/main/onnx/model_fp16.onnx",
+      "size": 219121675,
+      "sha256": "dfdc25f421f32a0d1268e0f2ff2153d340e8f1d52d3dd16f5dc33c1ce85cedf1"
+    }
+  ]
+}

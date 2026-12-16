@@ -44,6 +44,8 @@ python -m manage.dependency --force
 
 - [图片文字编辑(TEXT EDITOR)](apps/pic_text_editor/README.md)
 
+- [二次元人物扣取(ANIME CUTOUT)](apps/anime_cutout/README.md)
+
 ## 项目结构
 
 ```text
